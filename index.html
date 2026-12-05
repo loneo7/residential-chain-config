@@ -360,76 +360,51 @@
 
     <script>
       "use strict";
-      /* ================= 授权码哈希表（SHA-256） ================= */
-      var VALID_HASHES = ["c11a41239bd56e394f493cd057d45a3995c14babff8fffe611f81e774acf5f95", "cf8eff515343ae4dda548d7576bfc3f9448557dd5263dd76762124e8715716c1", "0478e6e1029b64df185d1aef0894b1785b9e192dc389a867f2430352b82c1996", "45f3f05d8cd8beb9ca8003249cdb84a30b518e562314f1921463426d1d96edbb", "f12b939fa0b33fa4a4ca1f89d7b5ae6847617313fa5514775fd51ceabc6861cf", "9bd9c91909cce19eae9660bbbc255ee08ecf476f2ad5590a6225b362d0f42bc6", "d8a799150ab0a44331a6490c0dd56e9739dfc38e8d4cb7ec0dc0fa2f173dc420", "1a45ca88d99e0da0206f12608c0e676410c53dba89fa3544eaf4da6797a86065", "995f1457f70321fa92e110ab876c3762c9d4755ee04fbaf1a20bfcb439166a9d", "7172d3762c662dfc891ac0142ef27b99143233214819ca73bb938416f897adaa", "4979bf4497bde80232752272130c9d25654f97f51a3722e5e53706e19a63b3bd", "9562c63dd91fad30c62827e7f1150f36e24653586d82f60c215346a3ea3fa7bd", "fc8b595ea7a7eecf25203243532617287d74fbbab172a19ed3720c39f1fbfb9d", "42496ed6ffaa88a8e95179c33c79cb411829bf9e623ac88aecce20e4801c1a50", "7751bf3689451ad6f32aad9c0adbfb1fee3ce4f03085e23a6f8335c5f9374792", "250a6907f6424f78954c9ab5c787a03c7b9678564a5a080adeeb741fced76815", "220c501978b02aa0a5e7fb783bc2b4cf8f05edde81c2899548e5ee765fe57818", "4fb9f519f23a81fb14dabfe800368c509a29e4a031cdb83666e984e62b9139b0", "87ad5f7344b7cd35ee82c14625934520d9717dcd2734054c8f5354a0fa2f9114", "b573d09e888aa7c1d7113f38c0ea16a84f9a508872141d32ae132953d24c556c", "eaff84a9bcb2d90834fa10e093ff00af92e0b3b915c3b310e9b4c9e3b094071f", "33dd73e6f5b272f89080dcdc0c2421662dd2bef1e3202edea2dce54bc98d3bb0", "cbf833e91d9652edb0c595c01cd60d7a6a0a77e359089585be7466f85ec8e5cd", "ad700d37997cff0d76ef9c415b3d5230a139dcbd234f699123efcb4fb27e2946", "feb915d20cc69bd045816cc1f3bf9873d90cae022b0810598227274673d6c5ab", "139a6bb6f3ad10f3e51cfc402743852449a5a5a5ceca531b3038a25d8470a283", "e98337d5eef79adc072219e88b6045359d962eea4cd622cb276cdff368b65b8a", "9c749c8ad4fd4a74719e09da50627ef23b07e9ce86a684f9114f11d4dbc6b0f4", "c0859273caeac2b952d00f24a8580f60ae2a9906d2d719b0cdb60bdbd568c7df", "46087e8bd6cec9a5231005943b3910a691664d7a15443bcae271eb33674199b0", "45691bdec51d4cad2d9015042189718721c2264d83b4c7c13e4780b8b5d15890", "80cfe29defce3776a8afbf8fb1ec3984a36770bd19081d2845b118c6d5f632cd", "8a3934cf6e2f19e32c7d912203a158a81605955bbff9f33dee4ab7c7178fb662", "6296690a70c14e8c0a1ce84353290daeedd505f1e43c9a2faa43beb54f5b420d", "b64dcd4e3d11dce7711e44b213ea23a946e75ceff1c4265f3cac661187378c59", "d85214e75db1e3ae80c721083834f611ac935152105bf5cd588288a6e5a53d8d", "352c54ec2579411a198715d7a46effc1ca3d9d5e7c2a10b5a2ba5ff2e27a99bf", "b938eaf9f433a9dad83daadde57670994c7de11ca9941c95284a93845d42c89c", "470750a3a9bc25fa4cff77b3d44b602253379d8e0458456b00991ab029bff5db", "fcc464ea5f6edbc779ad35ef00a5648bdc601a1f0e0c99d389760c9c7fa71b07", "866a33e5a2009ef3b1754603321f5e04b0e1c80ce9b73bb00dbcb83d621c29f5", "60b344752df49e85488846012b06bd8ab481f2d1f7fc5405cf5740ca0b8fd5f5", "43ffb115f8ce4c31ce7da30715d3a3bc5cc187d6278009e433ac8b31bbe34ce1", "d0c5fff2551279ff51e79f9e68097ce256c10a44438572fb2c6dc094192287f3", "10b8bd8938efc9285f899b5e0d572121ab97691a7f66439faa9a2b61e2d7237a", "d45eec92737ab1f0e39861b65e4bd000ed49497fb73853052db4af9cdbd664f6", "9b50e517874116a31f33e51f41c7ebad6d03f4158611bf444ac29d370c080823", "7ed3afa2ddd420732dc18efb79849546ea2d1c5350379353b4a347265cc5d37f", "c322913d21cdc4fb741b33bee629367548122ac0bd4f7b124d90cf1e75a9cb3a", "ecd5db17834eccac810090c3085b12f1966b90cd5bd76f0c4e964af0535c1f64", "4ab72ce231e57da768053b8374dd51fdadc2b0186fc926f94f57114f65612cb5", "2e5c271e79c1b5c6d8107b947d9542c883055fe4a6bbd44b8d5e7742f85b049a", "8f5a542cfe10fa898a5cd85b053ec96ed0f5eef9690cf6b9be872aff8e1aa124", "335492ebbfe690dcd3dbc7fa87f8cc112e60d684880bfe297de656f0ad5abdfb", "33142b5e4e02ef4cf042ec9839839514442e15c96f4b119bf3ce7b33004ef1bf", "e09addc3eb5128579c72d63103bbe9fc1909cb2030175751a95eaba74ce89721", "47990234d6cda713c2318e71ec6ab5ce05123bcc63cde056a2ba1f0bae4e2ce8", "4b09f9de0d3731f591e923b1fa64570fb4e7a2f2e320f7055638aacb164b19c2", "08e46b4ad636c4d158da075847a0cdba2c054524f48720d6693bda9513310230", "e45ba0b79698065ecddb116b318e2847267b09c45cdc59214a1b0406160b0af0", "8c619fa32e6b65aeaef68f1c76e3c68efb59829783ae0b24e9da2bd1f840b367", "f16de53b1e8bbc073c451035d69970a8d2bffa7179a9cf110b856406e9da0af4", "4c10efb57eddf421559b57eea86b2ff7c9dbf288df2d789b0656e61be5dd87ea", "b184c20381b8054e5fe36f5594861e9fb0e0db69a626cb637d1fdee26ccfee17", "4f0d5e837403c4a4d30697dc823ccfe9e34faedcf0d8cb5a67742e865e9840f5", "a13b35ac2ac27a84dfb696d9553a37e8c1e4320d2463d3d7701029d0c55531ec", "df97c8594a87b844b10c0f5f794ca5f8e1de31771b4fb64c33829a10cb51f944", "256bda2b01e5c3f44ffbd73a175b88b42d79ba4833d6746d66d6d5f7fa9fa692", "bdbf4066fadab286d4ae0f21a6df0e28eb68b7bd62ea67c5d44fb6d288f7f62e", "8e09f652cb64d9d5dbc05f4ab25b2c6b1a57dec304abd91276b1c46d516044d2", "90be0933110306653778464afdfd66a03224c6702c59d0136cfcd63eae0fd5d4", "e4eaa10ade6c8550606c64fcfcd5825f990f61a04ca02389b0c3f12072373b36", "3821da931629aa80f86ee55c3d4f93f085945e111354c74bd53ab0d3465a62a3", "26f1afd93f37674f49615803e3d54d240a72c10a3189ee15fcfe1fbe0ca192fb", "f0e421b42c63b205425a8d3649d5f94cd7070a7925c76b5fc986810cec1f8b77", "3f29f967717c7886d5a12cc37bba2f48e789599b6377bebcd52967e184ee9cb6", "8ff1786192f4d57c812253bff728fb584a1562911127740e17ee7c5289d5e5fd", "7ff3e46d93f59584409203a47638ccd8f85d3e279b8bc9445b9f054a69eb65ea", "329567d7307ade23729a1b41b1e1e9bf3afe17a6a07f79ef8f5be2f0a13360cc", "a92959dd37fb51143f04fbaa83176ac9206d26aaa508f550e00e4727ed8bdaea", "e0977286fab2df316a9c7f0de0e8e8cb11eb65db32a38b5b11cfc2166542e084", "18de9924f4d4ddfabc472fe900d841a62f601e5f0ad7648041e2a014144ef503", "87bf492769156353ed0026e72586f5da02392bac44a3bf423c84d92da4241e9a", "82adf25cb2c31e943c0cf2823c6b93479bb43a6510f2cabf115e786600cc49a6", "c25743b32462c7d7fe7e1123995b3b906c61cbda7074a7292e424a8bde6ceefb", "01f654e7d23d1748646a6e63c0e4398a02616bd76642203b8d323fa4df257b77", "0824c68a777ac98e6f6bcf7a44633a7c47c5ed685c3a32b641b51ef3fe53974d", "7d1465dbd8a51824dff6ca393369c1f24d2954c7f824874f13ed7f04d9d500a0", "4eff77c7068bf0f1c06b6629a4ff2de17765d74c86afafc616a6e40fb270077d", "d45466d4da557212c9398f6a44a1686703c070f6520f4732689437d3618e875b", "9fd37a4f27d8ee6a5812fd3f66db4121dad0e757719642d213db4e672edb1504", "19713260dfee62cf4ac392dd94e775631cc151d34fde5cbd00061e15bf269d1d", "faea9704df2351a3496ae3dedd64be5282da440215fb48feb27a366ee54d3f0d", "1db31f0a107cfc640fbd9094ebc9df86d481d8b93954f752ce9c92e5f88c63f3", "057533c3a7f0f9ef0c8241c09a6521ba4aab0d66db6d26a28b85e42248416ce2", "340801bea58f7a6e97e6afceaa47f3ab5a58e3a8d8b27b017e04c6dc808bc094", "37e9150c4a22747a37b54cece87f095c1fad285dc00c2f6be44fe87c7015b8bb", "0b8f1d1a51cf3f7eb6e8d67a85eadb4e1742e204b5dadf9cb083ad0253c899bc", "96d154d1a898c4c132445780aa85537ba32cb66ef5053f6dd04f0ff9cd74d128", "b0f6d5f6797c95376233b60cbebe971f762aa01edff5a5e9e4d23bf0aed9245d"];
-      var HASH_SET = {};
-      VALID_HASHES.forEach(function (h) { HASH_SET[h] = true; });
+      /* ================= 联网授权（lo7go license 服务） ================= */
+      var LICENSE_API = "https://lo7go.dpdns.org/license/activate";
+      var LICENSE_PRODUCT = "chain";
+      var CODE_KEY = "hp_code_plain";
+      var OLD_CODE_KEY = "hp_activated_hash";
+      var DEVICE_KEY = "lo7_device_id";
 
-      /* ---- SHA-256：优先 Web Crypto，带纯 JS 兜底 ---- */
-      function sha256js(ascii) {
-        function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
-        var maxWord = Math.pow(2, 32), i, j, result = "";
-        var words = [], asciiBitLength = ascii.length * 8;
-        var hash = sha256js.h = sha256js.h || [], k = sha256js.k = sha256js.k || [];
-        var primeCounter = k.length, isComposite = {};
-        for (var candidate = 2; primeCounter < 64; candidate++) {
-          if (!isComposite[candidate]) {
-            for (i = 0; i < 313; i += candidate) { isComposite[i] = candidate; }
-            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
-            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
-          }
+      function lsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+      function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+      function deviceId() {
+        var id = lsGet(DEVICE_KEY);
+        if (!id) {
+          id = "d-" + Date.now().toString(36) + "-" +
+            Math.random().toString(36).slice(2, 10) + "-" +
+            Math.random().toString(36).slice(2, 10);
+          lsSet(DEVICE_KEY, id);
         }
-        ascii += "\x80";
-        while (ascii.length % 64 - 56) ascii += "\x00";
-        for (i = 0; i < ascii.length; i++) {
-          j = ascii.charCodeAt(i);
-          if (j >> 8) return sha256js(unescape(encodeURIComponent(ascii)));
-          words[i >> 2] |= j << ((3 - i) % 4) * 8;
-        }
-        words[words.length] = ((asciiBitLength / maxWord) | 0);
-        words[words.length] = asciiBitLength;
-        for (j = 0; j < words.length;) {
-          var w = words.slice(j, j += 16), oldHash = hash;
-          hash = hash.slice(0, 8);
-          for (i = 0; i < 64; i++) {
-            var w15 = w[i - 15], w2 = w[i - 2];
-            var a = hash[0], e = hash[4];
-            var temp1 = hash[7]
-              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
-              + ((e & hash[5]) ^ ((~e) & hash[6]))
-              + k[i]
-              + (w[i] = (i < 16) ? w[i] : (
-                  w[i - 16]
-                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
-                  + w[i - 7]
-                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
-                ) | 0);
-            var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
-              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-            hash = [(temp1 + temp2) | 0].concat(hash);
-            hash[4] = (hash[4] + temp1) | 0;
-          }
-          for (i = 0; i < 8; i++) { hash[i] = (hash[i] + oldHash[i]) | 0; }
-        }
-        for (i = 0; i < 8; i++) {
-          for (j = 3; j + 1; j--) {
-            var b = (hash[i] >> (j * 8)) & 255;
-            result += ((b < 16) ? "0" : "") + b.toString(16);
-          }
-        }
-        return result;
+        return id;
       }
-      function sha256Hex(str) {
-        if (window.crypto && crypto.subtle && window.TextEncoder) {
-          var data = new TextEncoder().encode(str);
-          return crypto.subtle.digest("SHA-256", data).then(function (buf) {
-            var bytes = new Uint8Array(buf), hex = "";
-            for (var i = 0; i < bytes.length; i++) hex += ("0" + bytes[i].toString(16)).slice(-2);
-            return hex;
-          }).catch(function () { return sha256js(str); });
-        }
-        return Promise.resolve(sha256js(str));
+      function deviceFp() {
+        var tz = "";
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        var parts = [
+          navigator.userAgent || "",
+          (window.screen ? (screen.width + "x" + screen.height) : ""),
+          tz,
+          navigator.language || ""
+        ];
+        return parts.join("|").slice(0, 120);
       }
+      function activateOnline(code) {
+        return fetch(LICENSE_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ product: LICENSE_PRODUCT, code: code, device_id: deviceId(), fp: deviceFp() })
+        }).then(function (res) { return res.json(); });
+      }
+      var REASON_TEXT = {
+        invalid: "授权码不正确，请核对后重试",
+        other_device: "该授权码已在另一台设备激活，一码一机。如需换设备，请联系卖家 a7758658a@gmail.com 解绑",
+        revoked: "该授权码已停用，请联系卖家 a7758658a@gmail.com",
+        rate_limited: "尝试次数过多，请过几分钟再试"
+      };
 
       /* ================= 授权门逻辑 ================= */
       var gate = document.getElementById("gate");
@@ -448,10 +423,29 @@
         gate.classList.remove("off");
         window.scrollTo(0, 0);
       }
-      function storedHash() {
-        try { return localStorage.getItem("hp_activated_hash") || ""; } catch (e) { return ""; }
+      function showGateError(reason) {
+        gateErr.textContent = REASON_TEXT[reason] || REASON_TEXT.invalid;
+        gateErr.classList.add("show");
+        codeInput.classList.add("err");
       }
-      if (HASH_SET[storedHash()]) { showApp(); }
+
+      /* 旧版离线存码键弃用：加载时删除 */
+      lsDel(OLD_CODE_KEY);
+
+      /* 页面加载：有存码则联网复核；自动校验路径网络失败时离线宽限放行 */
+      var savedCode = lsGet(CODE_KEY);
+      if (savedCode) {
+        activateOnline(savedCode).then(function (r) {
+          if (r && r.ok) { showApp(); return; }
+          var reason = (r && r.reason) || "invalid";
+          if (reason === "invalid" || reason === "other_device" || reason === "revoked") {
+            lsDel(CODE_KEY);
+          }
+          showGateError(reason);
+        }).catch(function () {
+          showApp();
+        });
+      }
 
       /* 输入自动格式化为 HP-XXXX-XXXX-XXXX */
       codeInput.addEventListener("input", function () {
@@ -470,23 +464,28 @@
         var code = codeInput.value.trim().toUpperCase();
         var btn = document.getElementById("activateBtn");
         btn.disabled = true; btn.textContent = "验证中…";
-        sha256Hex(code).then(function (hex) {
+        activateOnline(code).then(function (r) {
           btn.disabled = false; btn.textContent = "激活并进入";
-          if (HASH_SET[hex]) {
-            try { localStorage.setItem("hp_activated_hash", hex); } catch (e) {}
+          if (r && r.ok) {
+            lsSet(CODE_KEY, code);
             toast("激活成功");
             showApp();
           } else {
-            gateErr.classList.add("show");
-            codeInput.classList.add("err");
+            showGateError((r && r.reason) || "invalid");
             codeInput.focus();
             codeInput.select();
           }
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = "激活并进入";
+          gateErr.textContent = "无法连接授权服务器，请检查网络后重试";
+          gateErr.classList.add("show");
+          codeInput.classList.add("err");
         });
       });
 
       document.getElementById("deactivate").addEventListener("click", function () {
-        try { localStorage.removeItem("hp_activated_hash"); } catch (e) {}
+        lsDel(CODE_KEY);
+        lsDel(OLD_CODE_KEY);
         codeInput.value = "";
         showGate();
         toast("已清除本机激活状态");
